@@ -1,16 +1,103 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather App</title>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
-<main>
-<h1 id="title">اپلیکیشن آب‌وهوا</h1>
-<p id="message">در حال آماده‌سازی...</p>
-</main>
+
+    <main>
+        <header class="topbar">
+            <p id="date">سه‌شنبه ۱۴ شهریور</p>
+
+            <div id="search-box">
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="تهران، تهران"
+                    aria-label="نام شهر"
+                >
+                <button id="search-btn" type="button">⌖</button>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="forecast">
+                <h3>
+                    پیش‌بینی روزهای آینده
+                    <span></span>
+                </h3>
+
+                <div class="forecast-list">
+
+                    <div class="forecast-row">
+                        <span>چهارشنبه</span>
+                        <span class="condition">⛈️</span>
+                        <span>حداکثر ۱۸°</span>
+                        <span>حداقل ۱۱°</span>
+                    </div>
+
+                    <div class="forecast-row">
+                        <span>پنجشنبه</span>
+                        <span class="condition">🌧️</span>
+                        <span>حداکثر ۱۵°</span>
+                        <span>حداقل ۱۰°</span>
+                    </div>
+
+                    <div class="forecast-row">
+                        <span>جمعه</span>
+                        <span class="condition">🌩️</span>
+                        <span>حداکثر ۱۳°</span>
+                        <span>حداقل ۷°</span>
+                    </div>
+
+                    <div class="forecast-row">
+                        <span>شنبه</span>
+                        <span class="condition">🌧️</span>
+                        <span>حداکثر ۹°</span>
+                        <span>حداقل ۵°</span>
+                    </div>
+
+                    <div class="forecast-row">
+                        <span>یکشنبه</span>
+                        <span class="condition">🌦️</span>
+                        <span>حداکثر ۱۴°</span>
+                        <span>حداقل ۱۱°</span>
+                    </div>
+
+                    <div class="forecast-row">
+                        <span>دوشنبه</span>
+                        <span class="condition">🌤️</span>
+                        <span>حداکثر ۲۴°</span>
+                        <span>حداقل ۱۷°</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="current-weather">
+
+                <div class="weather-icon">🌦️</div>
+
+                <h1 id="temp">۱۴°</h1>
+
+                <h2 id="description">باران ملایم</h2>
+
+                <p id="message">تهران</p>
+
+                <div id="temperatures">
+                    <p id="max">حداکثر ۲۱°</p>
+                    <p id="min">حداقل ۱۷°</p>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
 </body>
 </html>

@@ -10,71 +10,44 @@
 <body>
 
     <main>
+        <div id="overlay" hidden></div>
         <header class="topbar">
             <p id="date">سه‌شنبه ۱۴ شهریور</p>
 
-            <div id="search-box">
-                <input
-                    type="text"
-                    id="city-input"
-                    placeholder="تهران، تهران"
-                    aria-label="نام شهر"
-                >
-                <button id="search-btn" type="button">⌖</button>
-            </div>
+          <div id="search-box">
+    <input
+        type="text"
+        id="city-input"
+        value="تهران، تهران"
+        aria-label="انتخاب شهر"
+        readonly
+    >
+    <button id="search-btn" type="button" aria-label="باز کردن منوی شهرها">
+    <img src="images/location.svg" alt="">
+</button>
+   <div id="city-list" hidden>
+    <button type="button">
+        <img src="images/location.svg" alt="">
+        تهران
+    </button>
+    <button type="button">
+        <img src="images/location.svg" alt="">
+        شیراز
+    </button>
+</div>
+</div>
         </header>
 
         <section class="content">
 
             <div class="forecast">
-                <h3>
-                    پیش‌بینی روزهای آینده
-                    <span></span>
-                </h3>
+               <h3>
+                  <img src="images/calendar.svg" alt="">
+                   پیش‌بینی روزهای آینده
+               </h3>
 
                 <div class="forecast-list">
 
-                    <div class="forecast-row">
-                        <span>چهارشنبه</span>
-                        <span class="condition">⛈️</span>
-                        <span>حداکثر <bdi dir="ltr">۱۸°</bdi></span>
-                        <span>حداقل <bdi dir="ltr">۱۱°</bdi></span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span>پنجشنبه</span>
-                        <span class="condition">🌧️</span>
-                        <span>حداکثر <bdi dir="ltr">۱5°</bdi></span>
-                        <span>حداقل <bdi dir="ltr">۱0°</bdi></span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span>جمعه</span>
-                        <span class="condition">🌩️</span>
-                     <span>حداکثر <bdi dir="ltr">۱3°</bdi></span>
-                        <span>حداقل <bdi dir="ltr">7°</bdi></span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span>شنبه</span>
-                        <span class="condition">🌧️</span>
-                        <span>حداکثر <bdi dir="ltr">9°</bdi></span>
-                        <span>حداقل <bdi dir="ltr">5°</bdi></span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span>یکشنبه</span>
-                        <span class="condition">🌦️</span>
-                        <span>حداکثر <bdi dir="ltr">۱4°</bdi></span>
-                        <span>حداقل <bdi dir="ltr">۱۱°</bdi></span>
-                    </div>
-
-                    <div class="forecast-row">
-                        <span>دوشنبه</span>
-                        <span class="condition">🌤️</span>
-                        <span>حداکثر <bdi dir="ltr">24°</bdi></span>
-                        <span>حداقل <bdi dir="ltr">17°</bdi></span>
-                    </div>
 
                 </div>
             </div>

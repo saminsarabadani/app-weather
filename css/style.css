@@ -15,7 +15,7 @@ body {
 
 body {
     margin: 0;
-    padding: 25px;
+    padding: 0;
     font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
     background: #e9eff5;
     color: white;
@@ -36,7 +36,7 @@ background:
         #33AADD 50%,
         #2DC8EA 100%
     );
-    border: 2px solid #77b9ed;
+  border: none;
 }
 
 .topbar {
@@ -298,4 +298,80 @@ background:
         padding: 10px 0;
         font-size: 11px;
     }
+}
+#search-box {
+    position: relative;
+}
+
+#city-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background-color: white;
+    border-radius: 16px;
+    margin-top: 8px;
+    padding: 8px 16px;
+    box-sizing: border-box;
+}
+
+#city-list button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: none;
+    text-align: right;
+    font-family: inherit;
+    color: #333;
+    cursor: pointer;
+}
+#city-list button:hover {
+    background-color: #f0f7fa;
+}
+
+#city-list button:not(:last-child) {
+    border-bottom: 1px solid #eeeeee;
+}
+#overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+main {
+    position: relative;
+}
+
+#search-box {
+    z-index: 11;
+}
+#city-list button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#city-list button img {
+    width: 18px;
+    height: auto;
+}
+#search-btn img {
+    width: 18px;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+#search-btn {
+    order: -1;
+}
+.forecast h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.forecast h3 img {
+    width: 20px;
+    height: 24px;
 }

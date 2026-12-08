@@ -1,16 +1,76 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weather App</title>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/app.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
-<main>
-<h1 id="title">اپلیکیشن آب‌وهوا</h1>
-<p id="message">در حال آماده‌سازی...</p>
-</main>
+
+    <main>
+        <div id="overlay" hidden></div>
+        <header class="topbar">
+            <p id="date">سه‌شنبه ۱۴ شهریور</p>
+
+          <div id="search-box">
+    <input
+        type="text"
+        id="city-input"
+        value="تهران، تهران"
+        aria-label="انتخاب شهر"
+        readonly
+    >
+    <button id="search-btn" type="button" aria-label="باز کردن منوی شهرها">
+    <img src="images/location.svg" alt="">
+</button>
+   <div id="city-list" hidden>
+    <button type="button">
+        <img src="images/location.svg" alt="">
+        تهران
+    </button>
+    <button type="button">
+        <img src="images/location.svg" alt="">
+        شیراز
+    </button>
+</div>
+</div>
+        </header>
+
+        <section class="content">
+
+            <div class="forecast">
+               <h3>
+                  <img src="images/calendar.svg" alt="">
+                   پیش‌بینی روزهای آینده
+               </h3>
+
+                <div class="forecast-list">
+
+
+                </div>
+            </div>
+
+            <div class="current-weather">
+
+                <div class="weather-icon">🌦️</div>
+
+                <h1 id="temp">۱۴°</h1>
+
+                <h2 id="description">باران ملایم</h2>
+
+                <p id="message">تهران</p>
+
+                <div id="temperatures">
+                    <p id="max">حداکثر ۲۱°</p>
+                    <p id="min">حداقل ۱۷°</p>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
 </body>
 </html>

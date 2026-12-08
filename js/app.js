@@ -21,11 +21,11 @@ function renderCurrent(data) {
     document.querySelector("#description").textContent =
         data.description;
 
-    document.querySelector("#min").textContent =
-        `حداقل ${data.min}°`;
+  document.querySelector("#min").innerHTML =
+    `حداقل <bdi dir="ltr">${data.min}°</bdi>`;
 
-    document.querySelector("#max").textContent =
-        `حداکثر ${data.max}°`;
+document.querySelector("#max").innerHTML =
+    `حداکثر <bdi dir="ltr">${data.max}°</bdi>`;
 }
 
 function searchCity() {

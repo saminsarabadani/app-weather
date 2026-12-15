@@ -24,9 +24,9 @@ body {
 main {
     width: 100%;
     max-width: 1440px;
-    min-height: 844px;
+    min-height: 100vh;
     margin: 0 auto;
-    padding: 48px 55px 70px;
+    padding: 68px 58px;
     color: white;
 background:
     url('../images/wave.svg') bottom center / 100% auto no-repeat,
@@ -45,7 +45,7 @@ background:
     justify-content: space-between;
     align-items: center;
     direction: ltr;
-    margin-bottom: 75px;
+    margin-bottom: 80px;
 }
 
 #date {
@@ -190,11 +190,11 @@ background:
 @media (max-width: 900px) {
 
     body {
-        padding: 12px;
+        padding: 0;
     }
 
     main {
-        min-height: calc(100vh - 24px);
+        min-height: 100vh;
         padding: 30px 22px 45px;
     }
 
@@ -239,11 +239,11 @@ background:
 @media (max-width: 650px) {
 
     body {
-        padding: 8px;
+        padding: 0;
     }
 
     main {
-        min-height: calc(100vh - 16px);
+        min-height: 100vh; 
         padding: 22px 14px 35px;
     }
 
@@ -374,4 +374,24 @@ main {
 .forecast h3 img {
     width: 20px;
     height: 24px;
+}
+.loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    transform: translate(-50%, -50%);
+    background-image: url("../images/loader.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }

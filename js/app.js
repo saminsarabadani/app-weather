@@ -1,3 +1,8 @@
+const cityCoordinates = {
+  "تهران": { latitude: 35.69, longitude: 51.39 },
+  "شیراز": { latitude: 29.59, longitude: 52.58 },
+};
+console.log(cityCoordinates["تهران"]);
 const weather = {
     city: "تهران",
     temperature: 14,
@@ -82,19 +87,15 @@ cityInput.addEventListener("click", toggleCityList);
 const searchBtn = document.querySelector("#search-btn");
 searchBtn.addEventListener("click", toggleCityList);
 function selectCity(city) {
-    if (city === "تهران") {
-        renderCurrent(weather);
-        renderForecast(forecast);
+    if (city === "تهران") {        
         cityInput.value = "تهران، تهران";
-    } else if (city === "شیراز") {
-        renderCurrent(shirazWeather);
-        renderForecast(shirazForecast);
+    } else if (city === "شیراز") {    
         cityInput.value = "شیراز، فارس";
     }
 
     cityList.hidden = true;
     overlay.hidden = true;
-    convertPageNumbers();
+    getWeather(city);
 }
 const cityButtons = document.querySelectorAll("#city-list button");
 
@@ -103,7 +104,6 @@ for (const button of cityButtons) {
         selectCity(button.textContent.trim());
     });
 }
-selectCity("تهران");
 
 // تبدیل همه اعداد انگلیسی به فارسی
 function toPersianNumbers(text) {
@@ -126,3 +126,67 @@ function convertPageNumbers() {
 }
 
 convertPageNumbers();
+const apiUrl = "https://api.open-meteo.com/v1/forecast?latitude=35.69&longitude=51.39&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max,weather_code&timezone=auto&forecast_days=7";
+const weatherCodes = {
+    0: { description: "آفتابی", icon: "☀️" },
+    1: { description: "عمدتاً صاف", icon: "🌤️" },
+    2: { description: "نیمه‌ابری", icon: "⛅" },
+    3: { description: "ابری", icon: "☁️" },
+    45: { description: "مه‌آلود", icon: "🌫️" },
+    61: { description: "باران خفیف", icon: "🌧️" },
+    63: { description: "باران متوسط", icon: "🌧️" },
+    71: { description: "برف خفیف", icon: "🌨️" },
+    80: { description: "رگبار خفیف", icon: "🌦️" },
+    95: { description: "رعد و برق", icon: "⛈️" }
+};
+async function getWeather(city) {
+    document.querySelector(".loader").hidden = false;
+    document.querySelector(".content").style.display = "none";
+    document.querySelector("#date").style.visibility = "hidden";
+    try {
+    const coordinates = cityCoordinates[city];
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${coordinates.latitude}&longitude=${coordinates.longitude}&current=temperature_2m,weather_code&daily=temperature_2m_min,temperature_2m_max,weather_code&timezone=auto&forecast_days=7`;
+    const response = await fetch(url);
+    if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+    }
+    const data = await response.json();
+    console.log(data);
+    const newForecast = [];
+    for (let i = 1; i <= 6; i++) {
+      newForecast.push({
+      max: data.daily.temperature_2m_max[i],
+      min: data.daily.temperature_2m_min[i],
+      icon: weatherCodes[data.daily.weather_code[i]]?.icon ?? "❓",
+      day: new Date(data.daily.time[i]).toLocaleDateString("fa-IR", { weekday: "long" })
+                      });
+    }
+    console.log(newForecast);
+    weather.city = city;
+    weather.temperature = data.current.temperature_2m;
+    weather.min = data.daily.temperature_2m_min[0];
+    weather.max = data.daily.temperature_2m_max[0];
+    const code = data.current.weather_code;
+    weather.description = weatherCodes[code]?.description ?? "نامشخص";
+    weather.icon = weatherCodes[code]?.icon ?? "❓";
+    renderCurrent(weather);
+    renderForecast(newForecast);
+    document.querySelector("#date").textContent =
+    new Date().toLocaleDateString("fa-IR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        timeZone: "Asia/Tehran"
+    });
+    convertPageNumbers();
+    document.querySelector(".loader").hidden = true;
+    document.querySelector(".content").style.display = "";
+    document.querySelector("#date").style.visibility = "";
+    } catch (error) {
+    console.log(error);
+    document.querySelector(".loader").hidden = true;
+    alert("دریافت اطلاعات ناموفق بود. اتصال اینترنت خود را بررسی کنید.");
+}
+}
+
+selectCity("تهران");

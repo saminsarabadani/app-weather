@@ -133,11 +133,29 @@ const weatherCodes = {
     2: { description: "نیمه‌ابری", icon: "⛅" },
     3: { description: "ابری", icon: "☁️" },
     45: { description: "مه‌آلود", icon: "🌫️" },
+    48: { description: "مه یخ‌زن", icon: "🌫️" },
+    51: { description: "نم‌نم باران خفیف", icon: "🌦️" },
+    53: { description: "نم‌نم باران متوسط", icon: "🌦️" },
+    55: { description: "نم‌نم باران شدید", icon: "🌧️" },
+    56: { description: "نم‌نم باران یخ‌زن خفیف", icon: "🌧️" },
+    57: { description: "نم‌نم باران یخ‌زن شدید", icon: "🌧️" },
     61: { description: "باران خفیف", icon: "🌧️" },
     63: { description: "باران متوسط", icon: "🌧️" },
+    65: { description: "باران شدید", icon: "🌧️" },
+    66: { description: "باران یخ‌زن خفیف", icon: "🌧️" },
+    67: { description: "باران یخ‌زن شدید", icon: "🌧️" },
     71: { description: "برف خفیف", icon: "🌨️" },
+    73: { description: "برف متوسط", icon: "🌨️" },
+    75: { description: "برف شدید", icon: "❄️" },
+    77: { description: "دانه‌های برف", icon: "❄️" },
     80: { description: "رگبار خفیف", icon: "🌦️" },
-    95: { description: "رعد و برق", icon: "⛈️" }
+    81: { description: "رگبار متوسط", icon: "🌧️" },
+    82: { description: "رگبار شدید", icon: "🌧️" },
+    85: { description: "رگبار برف خفیف", icon: "🌨️" },
+    86: { description: "رگبار برف شدید", icon: "🌨️" },
+    95: { description: "رعد و برق", icon: "⛈️" },
+    96: { description: "رعد و برق با تگرگ خفیف", icon: "⛈️" },
+    99: { description: "رعد و برق با تگرگ شدید", icon: "⛈️" }
 };
 async function getWeather(city) {
     document.querySelector(".loader").hidden = false;
